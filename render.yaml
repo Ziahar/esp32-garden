@@ -1,0 +1,15 @@
+# render.yaml — кидай у корінь репозиторію
+services:
+  - type: web
+    name: esp32-garden-monitor          # назва твого сервісу (можеш змінити)
+    env: python
+    region: oregon                       # або frankfurt — як тобі зручніше
+    plan: free                           # або starter/pro, якщо треба
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    autoDeploy: true
+
+    # щоб файли static/ точно підхопились
+    staticFiles:
+      - source: static
+        target: /static
